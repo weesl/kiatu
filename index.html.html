@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiatu Kenya | Premium & Industrial Footwear</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary: #e63946;
+            --dark: #1d3557;
+            --light: #f1faee;
+            --accent: #457b9d;
+            --text-grey: #666;
+            --bg-grey: #f8f9fa;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-grey); color: #333; }
+        
+        /* Header */
+        header { background-color: white; box-shadow: var(--shadow); position: sticky; top: 0; z-index: 100; }
+        .navbar { max-width: 1200px; margin: 0 auto; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--dark); text-decoration: none; }
+        .logo span { color: var(--primary); }
+        .nav-icons { display: flex; gap: 20px; align-items: center; }
+        .cart-btn { position: relative; cursor: pointer; background: none; border: none; font-size: 1.2rem; }
+        .cart-count { position: absolute; top: -8px; right: -8px; background: var(--primary); color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 50%; }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(29, 53, 87, 0.8), rgba(29, 53, 87, 0.8)), url('https://images.unsplash.com/photo-1556906781-9a412961c28c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .hero p { margin-bottom: 2rem; font-size: 1.1rem; opacity: 0.9; }
+        .btn { padding: 10px 25px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-primary { background-color: var(--primary); color: white; }
+        .btn-primary:hover { background-color: #c92a36; }
+
+        /* Filters */
+        .filters { padding: 2rem 1rem; text-align: center; max-width: 1200px; margin: 0 auto; }
+        .filter-btn { background: white; border: 1px solid #ddd; padding: 8px 20px; margin: 5px; border-radius: 20px; cursor: pointer; }
+        .filter-btn.active { background: var(--dark); color: white; border-color: var(--dark); }
+
+        /* Product Grid */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem 4rem; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem; }
+        
+        .product-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); transition: transform 0.3s; display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-img-container { height: 200px; overflow: hidden; background: #eee; display: flex; align-items: center; justify-content: center; }
+        .product-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .product-card:hover .product-img { transform: scale(1.05); }
+        
+        .product-info { padding: 1rem; flex-grow: 1; display: flex; flex-direction: column; }
+        .category-tag { font-size: 0.8rem; color: var(--accent); text-transform: uppercase; font-weight: bold; margin-bottom: 0.5rem; }
+        .product-title { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--dark); font-weight: 600; }
+        .product-price { font-size: 1.2rem; color: var(--primary); font-weight: bold; margin-bottom: 1rem; }
+        .add-btn { margin-top: auto; width: 100%; padding: 10px; background-color: var(--dark); color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .add-btn:hover { background-color: #2a4b7c; }
+
+        /* Toast Notification */
+        .toast { visibility: hidden; min-width: 250px; background-color: #333; color: #fff; text-align: center; border-radius: 2px; padding: 16px; position: fixed; z-index: 1; left: 50%; bottom: 30px; transform: translateX(-50%); }
+        .toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+
+        /* Footer */
+        footer { background: var(--dark); color: white; text-align: center; padding: 2rem; margin-top: auto; }
+
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo">Kiatu<span>Kenya</span></a>
+            <div class="nav-icons">
+                <button class="cart-btn" onclick="alert('Checkout feature coming soon!')">
+                    🛒 <span class="cart-count" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Step Up Your Game</h1>
+        <p>From Nairobi streets to the Industrial Area. The best prices in town.</p>
+        <button class="btn btn-primary" onclick="document.getElementById('shop').scrollIntoView({behavior: 'smooth'})">Shop Now</button>
+    </section>
+
+    <section id="shop">
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterProducts('all', this)">All Shoes</button>
+            <button class="filter-btn" onclick="filterProducts('sneakers', this)">Brand Sneakers</button>
+            <button class="filter-btn" onclick="filterProducts('industrial', this)">Big Industry / Safety</button>
+            <button class="filter-btn" onclick="filterProducts('formal', this)">Formal / Office</button>
+        </div>
+
+        <div class="container">
+            <div class="product-grid" id="product-grid">
+                </div>
+        </div>
+    </section>
+
+    <div id="toast" class="toast">Item added to cart!</div>
+
+    <footer>
+        <p>&copy; 2025 Kiatu Kenya. Delivered across Nairobi & Countrywide.</p>
+        <p style="font-size: 0.8rem; color: #aaa; margin-top: 10px;">Prices are estimates based on current Kenyan market rates.</p>
+    </footer>
+
+    <script>
+        /* --- DATA & JAVASCRIPT --- */
+        
+        // Realistic Kenyan Pricing Data (KES)
+        const products = [
+            {
+                id: 1,
+                name: "Nike Air Force 1 '07",
+                category: "sneakers",
+                price: 3500,
+                image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=500&q=60"
+            },
+            {
+                id: 2,
+                name: "Safety Jogger Bestboy S3",
+                category: "industrial",
+                price: 4500,
+                image: "https://images.unsplash.com/photo-1558954254-e4415a566270?auto=format&fit=crop&w=500&q=60" // Placeholder for safety boot
+            },
+            {
+                id: 3,
+                name: "Air Jordan 4 Retro",
+                category: "sneakers",
+                price: 4200,
+                image: "https://images.unsplash.com/photo-1584735175315-9d5df23860e6?auto=format&fit=crop&w=500&q=60"
+            },
+            {
+                id: 4,
+                name: "CAT Heavy Duty Steel Toe",
+                category: "industrial",
+                price: 8500,
+                image: "https://images.unsplash.com/photo-1605034313761-73ea4a0cfbf3?auto=format&fit=crop&w=500&q=60"
+            },
+            {
+                id: 5,
+                name: "Adidas Superstar",
+                category: "sneakers",
+                price: 3200,
+                image: "https://images.unsplash.com/photo-1518002171953-a080ee321e2f?auto=format&fit=crop&w=500&q=60"
+            },
+            {
+                id: 6,
+                name: "Official Leather Oxford",
+                category: "formal",
+                price: 3800,
+                image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=500&q=60"
+            },
+            {
+                id: 7,
+                name: "Rocklander Safety Boots",
+                category: "industrial",
+                price: 2800,
+                image: "https://images.unsplash.com/photo-1603808043192-d202417713e3?auto=format&fit=crop&w=500&q=60" // Generic boot placeholder
+            },
+            {
+                id: 8,
+                name: "Vans Old Skool",
+                category: "sneakers",
+                price: 2500,
+                image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=500&q=60"
+            },
+            {
+                id: 9,
+                name: "Chelsea Office Boots",
+                category: "formal",
+                price: 4500,
+                image: "https://images.unsplash.com/photo-1638717084682-2689250b2c1f?auto=format&fit=crop&w=500&q=60"
+            }
+        ];
+
+        const grid = document.getElementById('product-grid');
+        let cartCount = 0;
+
+        // Function to render products
+        function renderProducts(filter = 'all') {
+            grid.innerHTML = '';
+            
+            const filtered = filter === 'all' 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            filtered.forEach(product => {
+                // Create Card
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                
+                // Format Price to KES
+                const formattedPrice = new Intl.NumberFormat('en-KE', { style: 'currency', currency: 'KES' }).format(product.price);
+
+                card.innerHTML = `
+                    <div class="product-img-container">
+                        <img src="${product.image}" alt="${product.name}" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <span class="category-tag">${product.category}</span>
+                        <div class="product-title">${product.name}</div>
+                        <div class="product-price">${formattedPrice}</div>
+                        <button class="add-btn" onclick="addToCart('${product.name}')">Add to Cart</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Functionality
+        function filterProducts(category, btnElement) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            // Add active class to clicked button
+            btnElement.classList.add('active');
+            renderProducts(category);
+        }
+
+        // Cart Functionality
+        function addToCart(productName) {
+            cartCount++;
+            document.getElementById('cart-count').innerText = cartCount;
+            showToast(`Added ${productName} to cart`);
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.innerText = message;
+            toast.className = "toast show";
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        // Initial Render
+        renderProducts();
+    </script>
+</body>
+</html>
